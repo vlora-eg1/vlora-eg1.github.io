@@ -63,10 +63,13 @@
   }
   .grid{
     max-width:1040px;margin:0 auto;padding:32px 24px 72px;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px;
   }
+  .card{grid-column:span 2}
+  .card:nth-child(4){grid-column:2/span 2}
   @media (max-width:700px){
     .grid{grid-template-columns:1fr}
+    .card,.card:nth-child(4){grid-column:auto}
   }
 
   .card{
@@ -197,6 +200,18 @@
       <p class="desc">A gold-plated double ring joined by a fine chain with delicate zircon drops.</p>
       <p class="meta">Gold plated &nbsp;·&nbsp; Warranty 1 month</p>
       <p class="price"><span class="tbd">Price</span> 750 EGP</p>
+      <a class="order-btn" href="https://ig.me/m/veelora.eg1" target="_blank" rel="noopener">Order via Instagram DM</a>
+      <p class="wa-soon">WhatsApp ordering coming soon</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img src="post5.jpg" alt="VELORA pair of bangles in gold and silver finish engraved with Ayat al-Kursi">
+    <div class="body">
+      <h2>The Ayat Al-Kursi Bangles</h2>
+      <p class="desc">A pair of bangles in gold and silver finish, engraved with Ayat al-Kursi, with rust-proof plating.</p>
+      <p class="meta">Rust-proof plating &nbsp;·&nbsp; Lifetime warranty</p>
+      <p class="price"><span class="tbd">Price</span> 300 EGP</p>
       <a class="order-btn" href="https://ig.me/m/veelora.eg1" target="_blank" rel="noopener">Order via Instagram DM</a>
       <p class="wa-soon">WhatsApp ordering coming soon</p>
     </div>
