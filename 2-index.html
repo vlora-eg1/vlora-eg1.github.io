@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA — Women's Accessories</title>
+<style>
+  :root{
+    --black:#0a0a0a;
+    --panel:#141414;
+    --line:#2a2a2a;
+    --silver:#c9c9c9;
+    --silver-dim:#8f8f8f;
+    --white:#f4f4f4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--silver);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .ar{font-family:'Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(10,10,10,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:38px;height:38px;border-radius:50%;display:block}
+  .brand span{
+    font-family:Georgia,serif;
+    letter-spacing:.45em;font-size:19px;color:var(--white);text-indent:.45em;
+  }
+  nav a{
+    color:var(--silver-dim);text-decoration:none;font-size:13px;
+    letter-spacing:.15em;text-transform:uppercase;margin-left:28px;
+  }
+  nav a:hover{color:var(--white)}
+
+  /* Hero */
+  .hero{
+    text-align:center;padding:72px 24px 64px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%,rgba(201,201,201,.07),transparent);
+  }
+  .hero img.logo{width:min(300px,62vw);display:block;margin:0 auto 30px}
+  .hero p{font-size:15px;letter-spacing:.25em;text-transform:uppercase;color:var(--silver-dim)}
+  .hero .rule{width:56px;height:1px;background:var(--silver-dim);margin:26px auto}
+  .hero .ar{font-size:17px;color:var(--silver);letter-spacing:0;text-transform:none}
+
+  /* Products */
+  .section-title{
+    text-align:center;padding:64px 24px 12px;
+    font-family:Georgia,serif;font-size:13px;letter-spacing:.5em;text-indent:.5em;
+    text-transform:uppercase;color:var(--silver-dim);
+  }
+  .grid{
+    max-width:1040px;margin:0 auto;padding:32px 24px 72px;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;
+  }
+  @media (max-width:700px){
+    .grid{grid-template-columns:1fr}
+  }
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    display:flex;flex-direction:column;
+    transition:border-color .25s;
+  }
+  .card:hover{border-color:#4a4a4a}
+  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#000}
+  .card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card h2{
+    font-family:Georgia,serif;font-weight:400;font-size:21px;
+    letter-spacing:.12em;color:var(--white);
+  }
+  .card .desc{font-size:14px;line-height:1.65;color:var(--silver-dim)}
+  .card .meta{font-size:13px;color:var(--silver-dim);letter-spacing:.05em}
+  .price{
+    font-family:Georgia,serif;font-size:19px;color:var(--silver);
+    letter-spacing:.06em;margin-top:auto;padding-top:6px;
+  }
+  .price .tbd{font-size:13px;color:var(--silver-dim);letter-spacing:.1em;text-transform:uppercase}
+  .order-btn{
+    display:block;text-align:center;text-decoration:none;
+    margin-top:14px;padding:14px 10px;
+    border:1px solid var(--silver);color:var(--white);
+    font-size:13px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
+    transition:background .25s,color .25s;
+  }
+  .order-btn:hover{background:var(--silver);color:var(--black)}
+  .wa-soon{
+    margin-top:10px;text-align:center;font-size:12px;
+    color:var(--silver-dim);letter-spacing:.08em;
+  }
+
+  /* How to order */
+  .how{
+    border-top:1px solid var(--line);
+    padding:72px 24px;text-align:center;
+  }
+  .how h2{
+    font-family:Georgia,serif;font-weight:400;font-size:22px;
+    letter-spacing:.35em;text-indent:.35em;text-transform:uppercase;
+    color:var(--white);margin-bottom:40px;
+  }
+  .steps{max-width:760px;margin:0 auto;display:grid;gap:22px}
+  .step{display:flex;gap:18px;align-items:baseline;text-align:left}
+  .step .num{font-family:Georgia,serif;color:var(--silver-dim);font-size:14px;min-width:26px}
+  .step p{font-size:15px;line-height:1.7;color:var(--silver)}
+  .pay-note{
+    margin-top:44px;display:inline-block;
+    border:1px solid var(--line);padding:18px 30px;font-size:14px;color:var(--silver);
+  }
+  .pay-note .ar{font-size:15px;margin-top:6px;display:block}
+
+  footer{
+    border-top:1px solid var(--line);padding:36px 24px 48px;text-align:center;
+    font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#5a5a5a;
+  }
+  footer .serif{
+    font-family:Georgia,serif;color:var(--silver-dim);
+    letter-spacing:.45em;font-size:14px;display:block;margin-bottom:10px;
+  }
+  footer a{color:#8f8f8f;text-decoration:none}
+  footer a:hover{color:var(--white)}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top"><img src="logo.jpg" alt="VELORA logo"><span>VELORA</span></a>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#how">How to Order</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img class="logo" src="logo.jpg" alt="VELORA Accessories">
+  <p>Women's Accessories &nbsp;·&nbsp; Egypt</p>
+  <div class="rule"></div>
+  <p class="ar">اكسسوارات نسائية مختارة بعناية — توصيل لكل محافظات مصر</p>
+</section>
+
+<h2 class="section-title" id="products">The Collection</h2>
+
+<div class="grid">
+
+  <article class="card">
+    <img src="post1.jpg" alt="VELORA gold-plated necklace with green stone pendant">
+    <div class="body">
+      <h2>Green Drop Necklace</h2>
+      <p class="desc">A gold-plated necklace with small leaf charms and a green teardrop stone pendant.</p>
+      <p class="meta">Gold plated &nbsp;·&nbsp; Warranty 1 month</p>
+      <p class="price"><span class="tbd">Price</span> 350 EGP</p>
+      <a class="order-btn" href="https://ig.me/m/veelora.eg1" target="_blank" rel="noopener">Order via Instagram DM</a>
+      <p class="wa-soon">WhatsApp ordering coming soon</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img src="post2.jpg" alt="VELORA gold-plated hand chain with small stones">
+    <div class="body">
+      <h2>Gold-Plated Hand Chain</h2>
+      <p class="desc">A gold-plated hand chain with small stones, designed to sit softly from wrist to finger.</p>
+      <p class="meta">Gold plated &nbsp;·&nbsp; Warranty 1 month</p>
+      <p class="price"><span class="tbd">Price</span> 550 EGP</p>
+      <a class="order-btn" href="https://ig.me/m/veelora.eg1" target="_blank" rel="noopener">Order via Instagram DM</a>
+      <p class="wa-soon">WhatsApp ordering coming soon</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img src="1-post3.jpg" alt="VELORA gold-plated double star ring linked by a fine chain">
+    <div class="body">
+      <h2>The Star Chain Ring</h2>
+      <p class="desc">A gold-plated double star ring, two sparkling stars linked by a fine chain.</p>
+      <p class="meta">Gold plated &nbsp;·&nbsp; Warranty 1 month</p>
+      <p class="price"><span class="tbd">Price</span> 750 EGP</p>
+      <a class="order-btn" href="https://ig.me/m/veelora.eg1" target="_blank" rel="noopener">Order via Instagram DM</a>
+      <p class="wa-soon">WhatsApp ordering coming soon</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img src="post4.jpg" alt="VELORA gold-plated double ring linked by a fine chain with zircon drops">
+    <div class="body">
+      <h2>The Charm Chain Ring</h2>
+      <p class="desc">A gold-plated double ring joined by a fine chain with delicate zircon drops.</p>
+      <p class="meta">Gold plated &nbsp;·&nbsp; Warranty 1 month</p>
+      <p class="price"><span class="tbd">Price</span> 750 EGP</p>
+      <a class="order-btn" href="https://ig.me/m/veelora.eg1" target="_blank" rel="noopener">Order via Instagram DM</a>
+      <p class="wa-soon">WhatsApp ordering coming soon</p>
+    </div>
+  </article>
+
+</div>
+
+<section class="how" id="how">
+  <h2>How to Order</h2>
+  <div class="steps">
+    <div class="step"><span class="num">01</span><p>Tap "Order via Instagram DM" on the piece you love and send us its name — or DM us a screenshot.</p></div>
+    <div class="step"><span class="num">02</span><p>We confirm availability, price and delivery details with you in the chat.</p></div>
+    <div class="step"><span class="num">03</span><p>Pay cash on delivery, or by InstaPay transfer before shipping.</p></div>
+  </div>
+  <div class="pay-note">
+    Cash on Delivery &nbsp;·&nbsp; InstaPay &nbsp;·&nbsp; Delivery across Egypt
+    <span class="ar">الدفع كاش عند الاستلام أو تحويل إنستا باي — والتوصيل لكل مصر</span>
+  </div>
+</section>
+
+<footer>
+  <span class="serif">VELORA</span>
+  Women's Accessories — Egypt &nbsp;·&nbsp; <a href="https://instagram.com/veelora.eg1" target="_blank" rel="noopener">@veelora.eg1</a>
+</footer>
+
+</body>
+</html>
