@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VELORA — Women's Accessories</title>
+<meta name="color-scheme" content="light">
 <style>
   :root{
-    --black:#0a0a0a;
-    --panel:#141414;
-    --line:#2a2a2a;
-    --silver:#c9c9c9;
-    --silver-dim:#8f8f8f;
-    --white:#f4f4f4;
+    --black:#ffffff;
+    --panel:#ffffff;
+    --line:#e3e3e3;
+    --silver:#3a3a3a;
+    --silver-dim:#5f5f5f;
+    --white:#111111;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -26,7 +27,7 @@
   /* Header */
   header{
     position:sticky;top:0;z-index:10;
-    background:rgba(10,10,10,.92);backdrop-filter:blur(6px);
+    background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
     border-bottom:1px solid var(--line);
     padding:12px 24px;
     display:flex;align-items:center;justify-content:space-between;
@@ -48,9 +49,9 @@
     text-align:center;padding:72px 24px 64px;
     border-bottom:1px solid var(--line);
     background:
-      radial-gradient(ellipse 60% 45% at 50% 0%,rgba(201,201,201,.07),transparent);
+      radial-gradient(ellipse 60% 45% at 50% 0%,rgba(0,0,0,.04),transparent);
   }
-  .hero img.logo{width:min(300px,62vw);display:block;margin:0 auto 30px}
+  .hero img.logo{width:min(300px,62vw);display:block;margin:0 auto 30px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
   .hero p{font-size:15px;letter-spacing:.25em;text-transform:uppercase;color:var(--silver-dim)}
   .hero .rule{width:56px;height:1px;background:var(--silver-dim);margin:26px auto}
   .hero .ar{font-size:17px;color:var(--silver);letter-spacing:0;text-transform:none}
@@ -76,8 +77,9 @@
     display:flex;flex-direction:column;
     transition:border-color .25s;
   }
-  .card:hover{border-color:#4a4a4a}
-  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#000}
+  .card{box-shadow:0 2px 14px rgba(0,0,0,.06)}
+  .card:hover{border-color:#9a9a9a;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#000;border-bottom:1px solid var(--line)}
   .card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
   .card h2{
     font-family:Georgia,serif;font-weight:400;font-size:21px;
@@ -93,11 +95,11 @@
   .order-btn{
     display:block;text-align:center;text-decoration:none;
     margin-top:14px;padding:14px 10px;
-    border:1px solid var(--silver);color:var(--white);
+    border:1px solid #111;background:#111;color:#fff;
     font-size:13px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
     transition:background .25s,color .25s;
   }
-  .order-btn:hover{background:var(--silver);color:var(--black)}
+  .order-btn:hover{background:#fff;color:#111}
   .wa-soon{
     margin-top:10px;text-align:center;font-size:12px;
     color:var(--silver-dim);letter-spacing:.08em;
@@ -125,13 +127,13 @@
 
   footer{
     border-top:1px solid var(--line);padding:36px 24px 48px;text-align:center;
-    font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#5a5a5a;
+    font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#6a6a6a;
   }
   footer .serif{
     font-family:Georgia,serif;color:var(--silver-dim);
     letter-spacing:.45em;font-size:14px;display:block;margin-bottom:10px;
   }
-  footer a{color:#8f8f8f;text-decoration:none}
+  footer a{color:#444;text-decoration:none}
   footer a:hover{color:var(--white)}
 </style>
 </head>
